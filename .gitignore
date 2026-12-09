@@ -1,0 +1,25 @@
+# Environment
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build
+dist/
+build/
+coverage/
+
+# AI tools
+.claude/
+.cursor/
+.devin/
+.agents/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

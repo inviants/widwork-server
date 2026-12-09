@@ -1,0 +1,233 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum UserRole {
+  USER
+  VENDOR
+  ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum VendorApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum OtpPurpose {
+  EMAIL_VERIFICATION
+  LOGIN
+  PASSWORD_RESET
+}
+
+enum LeadStatus {
+  PENDING
+  UNDER_REVIEW
+  ACCEPTED
+  REJECTED
+  ASSIGNED
+  COMPLETED
+}
+
+enum LeadAttachmentType {
+  DOCUMENT
+  VOICE_NOTE
+}
+
+// ==========================================
+// USER MODEL
+// ==========================================
+
+model User {
+  id           String  @id @default(uuid()) @db.Uuid
+  firstName    String
+  lastName     String?
+  email        String  @unique
+  phone        String? @unique
+  passwordHash String
+
+  role   UserRole      @default(USER)
+  status AccountStatus @default(ACTIVE)
+
+  isEmailVerified Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  vendorProfile VendorProfile?
+  sessions      Session[]
+  postedLeads   Lead[]
+
+  reviewedVendors VendorProfile[] @relation("VendorReviewer")
+
+  @@index([role])
+  @@index([status])
+}
+
+// ==========================================
+// VENDOR PROFILE MODEL
+// ==========================================
+
+model VendorProfile {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @unique @db.Uuid
+
+  businessName String
+  legalName    String?
+  gstin        String?
+  description  String?
+
+  approvalStatus  VendorApprovalStatus @default(PENDING)
+  rejectionReason String?
+
+  submittedAt DateTime  @default(now())
+  reviewedAt  DateTime?
+
+  reviewedById String? @db.Uuid
+
+  user       User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reviewedBy User? @relation("VendorReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([approvalStatus])
+  @@index([reviewedById])
+}
+
+// ==========================================
+// OTP VERIFICATION MODEL
+// ==========================================
+
+model OtpVerification {
+  id String @id @default(uuid()) @db.Uuid
+
+  email    String
+  codeHash String
+  purpose  OtpPurpose
+
+  expiresAt  DateTime
+  consumedAt DateTime?
+
+  attempts Int @default(0)
+
+  createdAt DateTime @default(now())
+
+  @@index([email, purpose])
+  @@index([expiresAt])
+}
+
+// ==========================================
+// SESSION MODEL
+// ==========================================
+
+model Session {
+  id String @id @default(uuid()) @db.Uuid
+
+  userId           String @db.Uuid
+  refreshTokenHash String @unique
+
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  ipAddress String?
+  userAgent String?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+// ==========================================
+// LEAD MODEL
+// ==========================================
+
+model Lead {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+
+  // Customer Information
+  customerName    String
+  mobile          String
+  alternateMobile String?
+  email           String?
+  whatsapp        String?
+
+  // Business & Requirement
+  businessName String?
+  category     String
+  service      String
+  budget       String?
+  description  String?
+
+  // Location Details
+  state   String
+  city    String
+  address String?
+  pincode String?
+
+  // Additional Information
+  source      String
+  interest    String
+  closingDate DateTime? @db.Date
+  notes       String?
+
+  // Consent
+  consent Boolean @default(false)
+
+  // Admin Management
+  status          LeadStatus @default(PENDING)
+  adminNote       String?
+  rejectionReason String?
+
+  // Timestamps
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relations
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  attachments LeadAttachment[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([mobile])
+}
+
+// ==========================================
+// LEAD ATTACHMENTS MODEL
+// ==========================================
+
+model LeadAttachment {
+  id     String @id @default(uuid()) @db.Uuid
+  leadId String @db.Uuid
+
+  fileName     String
+  filePath     String
+  mimeType     String
+  fileSize     Int
+  fileCategory LeadAttachmentType
+
+  createdAt DateTime @default(now())
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId])
+}
