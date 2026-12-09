@@ -7,7 +7,7 @@
 node_modules/
 
 # Build
-dist/
+
 build/
 coverage/
 
