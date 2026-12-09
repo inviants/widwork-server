@@ -56,5 +56,9 @@
     "prisma": "7.10.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "overrides": {
+    "mysql2": "3.26.0",
+    "effect": "3.22.1"
   }
 }
