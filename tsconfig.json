@@ -1,43 +1,36 @@
 {
   "compilerOptions": {
-    // File Structure
     "rootDir": ".",
     "outDir": "./dist",
 
-    // Environment
     "target": "ES2022",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "lib": ["ES2022"],
     "types": ["node"],
 
-    // Module Support
     "esModuleInterop": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "moduleDetection": "force",
 
-    // Type Safety
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
 
-    // Output
     "sourceMap": true,
-    "declaration": true,
-    "declarationMap": true,
+    "declaration": false,
+    "declarationMap": false,
 
-    // Additional
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
   "include": [
-    "src/**/*.ts",
-    "prisma.config.ts"
+    "src/**/*.ts"
   ],
   "exclude": [
     "node_modules",
