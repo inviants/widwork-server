@@ -12,6 +12,22 @@ export const getAllUsers = async (_req, res, next) => {
         });
     }
     catch (error) {
+        console.error("\n========== ADMIN USERS API ERROR ==========");
+        if (error instanceof Error) {
+            console.error("Error Name:", error.name);
+            console.error("Error Message:", error.message);
+            console.error("Error Stack:", error.stack);
+        }
+        else {
+            console.error("Unknown Error:", error);
+        }
+        // Prisma-specific error details
+        if (typeof error === "object" &&
+            error !== null &&
+            "code" in error) {
+            console.error("Prisma Error Code:", error.code);
+        }
+        console.error("============================================\n");
         return next(error);
     }
 };

@@ -1,76 +1,78 @@
 import { prisma } from "../config/database.js";
 
 export const getAllUsersService = async () => {
-  // Fetch all registered users
-  const users = await prisma.user.findMany({
-    select: {
-      id: true,
-      email: true,
-      role: true,
-      createdAt: true,
-    },
-    orderBy: {
-      createdAt: "desc",
-    },
-  });
-
-  // Return empty array if no users exist
-  if (users.length === 0) {
-    return [];
-  }
-
-  // Fetch all associated user profiles
-  const profiles = await prisma.userProfile.findMany({
-    where: {
-      userId: {
-        in: users.map((user) => user.id),
+  try {
+    // Fetch all registered users
+    const users = await prisma.user.findMany({
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        createdAt: true,
       },
-    },
-    select: {
-      userId: true,
+      orderBy: {
+        createdAt: "desc",
+      },
+    });
 
-      // Personal Information
-      fullName: true,
-      phone: true,
-      city: true,
+    if (users.length === 0) {
+      return [];
+    }
 
-      // Professional Information
-      serviceCategory: true,
-      experience: true,
+    // Fetch associated user profiles
+    const profiles = await prisma.userProfile.findMany({
+      where: {
+        userId: {
+          in: users.map((user) => user.id),
+        },
+      },
+      select: {
+        userId: true,
 
-      // Bank Information
-      accountHolderName: true,
-      bankName: true,
-      accountNumber: true,
-      ifscCode: true,
-      branchName: true,
-      accountType: true,
+        // Personal Information
+        fullName: true,
+        phone: true,
+        city: true,
 
-      // Payment Information
-      upiId: true,
-      preferredPayment: true,
+        // Professional Information
+        serviceCategory: true,
+        experience: true,
 
-      // Verification Information
-      verificationStatus: true,
-      isProfileComplete: true,
-      adminNote: true,
-      verifiedAt: true,
-    },
-  });
+        // Bank Information
+        accountHolderName: true,
+        bankName: true,
+        accountNumber: true,
+        ifscCode: true,
+        branchName: true,
+        accountType: true,
 
-  // Create profile lookup map
-  const profileMap = new Map(
-    profiles.map((profile) => [
-      profile.userId,
-      profile,
-    ])
-  );
+        // Payment Information
+        upiId: true,
+        preferredPayment: true,
 
-  // Combine User and UserProfile data
-  const formattedUsers = users.map((user) => ({
-    ...user,
-    profile: profileMap.get(user.id) ?? null,
-  }));
+        // Verification Information
+        verificationStatus: true,
+        isProfileComplete: true,
+        adminNote: true,
+        verifiedAt: true,
+      },
+    });
 
-  return formattedUsers;
+    // Create profile lookup map
+    const profileMap = new Map(
+      profiles.map((profile) => [profile.userId, profile])
+    );
+
+    // Combine users and profiles
+    const formattedUsers = users.map((user) => ({
+      ...user,
+      profile: profileMap.get(user.id) ?? null,
+    }));
+
+    return formattedUsers;
+  } catch (error) {
+    console.error("ADMIN USERS SERVICE ERROR:", error);
+
+    throw error;
+  }
 };
