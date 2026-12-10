@@ -1,19 +1,13 @@
+
 import express from "express";
+
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import { pinoHttp } from "pino-http";
 
-// ==========================================
-// CONFIGURATION
-// ==========================================
-
 import { env } from "./config/env.js";
 import { logger } from "./config/logger.js";
-
-// ==========================================
-// ROUTES
-// ==========================================
 
 import healthRoutes from "./modules/health/health.routes.js";
 import authRoutes from "./modules/auth/auth.routes.js";
@@ -23,33 +17,23 @@ import leadpostRoutes from "./leadpost/leadpost.routes.js";
 import adminRoutes from "./admin/admin.routes.js";
 import userProfileRoutes from "./modules/userprofile/userprofile.routes.js";
 
-// ==========================================
-// ERROR MIDDLEWARE
-// ==========================================
-
 import {
   notFoundHandler,
   errorHandler,
 } from "./middlewares/error.middleware.js";
 
-// ==========================================
-// EXPRESS APP
-// ==========================================
-
 const app = express();
 
+// Security and hosting configuration
 app.disable("x-powered-by");
 
-// ==========================================
-// SECURITY
-// ==========================================
+// Hostinger reverse proxy configuration
+app.set("trust proxy", 1);
 
+// Security
 app.use(helmet());
 
-// ==========================================
-// REQUEST LOGGING
-// ==========================================
-
+// Request logging
 app.use(
   pinoHttp({
     logger,
@@ -57,10 +41,7 @@ app.use(
   })
 );
 
-// ==========================================
-// CORS CONFIGURATION
-// ==========================================
-
+// CORS
 app.use(
   cors({
     origin: env.FRONTEND_URL,
@@ -80,10 +61,7 @@ app.use(
   })
 );
 
-// ==========================================
-// BODY PARSING
-// ==========================================
-
+// Body parsing
 app.use(
   express.json({
     limit: "1mb",
@@ -97,16 +75,10 @@ app.use(
   })
 );
 
-// ==========================================
-// COOKIE PARSER
-// ==========================================
-
+// Cookies
 app.use(cookieParser());
 
-// ==========================================
-// WELCOME ROUTE
-// ==========================================
-
+// Welcome route
 app.get("/", (_req, res) => {
   res.status(200).json({
     success: true,
@@ -114,76 +86,16 @@ app.get("/", (_req, res) => {
   });
 });
 
-// ==========================================
-// HEALTH ROUTES
-// ==========================================
+// API routes
+app.use("/api/v1/health", healthRoutes);
+app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/users", usersRoutes);
+app.use("/api/v1/leadpost", leadpostRoutes);
+app.use("/api/v1/admin", adminRoutes);
+app.use("/api/v1/userprofile", userProfileRoutes);
 
-app.use(
-  "/api/v1/health",
-  healthRoutes
-);
-
-// ==========================================
-// AUTHENTICATION ROUTES
-// ==========================================
-
-app.use(
-  "/api/v1/auth",
-  authRoutes
-);
-
-// ==========================================
-// USER ROUTES
-// ==========================================
-
-app.use(
-  "/api/v1/users",
-  usersRoutes
-);
-
-// ==========================================
-// USER LEAD ROUTES
-// ==========================================
-
-app.use(
-  "/api/v1/leadpost",
-  leadpostRoutes
-);
-
-// ==========================================
-// ADMIN ROUTES
-// ==========================================
-
-app.use(
-  "/api/v1/admin",
-  adminRoutes
-);
-
-// ==========================================
-// USER PROFILE ROUTES
-// ==========================================
-
-app.use(
-  "/api/v1/userprofile",
-  userProfileRoutes
-);
-
-// ==========================================
-// 404 NOT FOUND HANDLER
-// MUST BE AFTER ALL ROUTES
-// ==========================================
-
+// Error handlers
 app.use(notFoundHandler);
-
-// ==========================================
-// GLOBAL ERROR HANDLER
-// MUST BE LAST
-// ==========================================
-
 app.use(errorHandler);
-
-// ==========================================
-// EXPORT APP
-// ==========================================
 
 export default app;
