@@ -21,6 +21,7 @@ import usersRoutes from "./modules/users/users.routes.js";
 
 import leadpostRoutes from "./leadpost/leadpost.routes.js";
 import adminRoutes from "./admin/admin.routes.js";
+import userProfileRoutes from "./modules/userprofile/userprofile.routes.js";
 
 // ==========================================
 // ERROR MIDDLEWARE
@@ -156,6 +157,15 @@ app.use(
 app.use(
   "/api/v1/admin",
   adminRoutes
+);
+
+// ==========================================
+// USER PROFILE ROUTES
+// ==========================================
+
+app.use(
+  "/api/v1/userprofile",
+  userProfileRoutes
 );
 
 // ==========================================

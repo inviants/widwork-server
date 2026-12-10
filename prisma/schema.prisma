@@ -28,6 +28,26 @@ enum VendorApprovalStatus {
   REJECTED
 }
 
+// ==========================================
+// PROFILE
+// ==========================================
+
+enum ProfileVerificationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum BankAccountType {
+  SAVINGS
+  CURRENT
+}
+
+enum PaymentMethod {
+  BANK_TRANSFER
+  UPI
+}
+
 enum OtpPurpose {
   EMAIL_VERIFICATION
   LOGIN
@@ -71,6 +91,8 @@ model User {
   vendorProfile VendorProfile?
   sessions      Session[]
   postedLeads   Lead[]
+
+  userProfile UserProfile?
 
   reviewedVendors VendorProfile[] @relation("VendorReviewer")
 
@@ -230,4 +252,51 @@ model LeadAttachment {
   lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
 
   @@index([leadId])
+}
+
+// ==========================================
+// USER PROFILE MODEL
+// ==========================================
+
+model UserProfile {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @unique @db.Uuid
+
+  // PERSONAL INFORMATION
+  fullName       String?
+  phone          String?
+  city           String?
+  serviceCategory String?
+  experience     String?
+
+  // BANK DETAILS
+  accountHolderName String?
+  bankName          String?
+  accountNumber     String?
+  ifscCode          String?
+  branchName        String?
+  accountType       BankAccountType?
+
+  // UPI DETAILS
+  upiId           String?
+  preferredPayment PaymentMethod?
+
+  // PROFILE VERIFICATION
+  verificationStatus ProfileVerificationStatus @default(PENDING)
+  adminNote          String?
+  verifiedAt         DateTime?
+  verifiedById       String? @db.Uuid
+
+  // PROFILE COMPLETION
+  isProfileComplete Boolean @default(false)
+
+  // TIMESTAMPS
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // RELATION
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([verificationStatus])
+  @@index([createdAt])
 }

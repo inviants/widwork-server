@@ -7,43 +7,14 @@
  *
  * 🛑 Under no circumstances should you import this file directly! 🛑
  *
- * All exports from this file are wrapped under a `Prisma` namespace object in the client.ts file.
+ * All exports from this file are wrapped under a `Prisma` namespace object in the browser.ts file.
  * While this enables partial backward compatibility, it is not part of the stable public API.
  *
  * If you are looking for your Models, Enums, and Input Types, please import them from the respective
  * model files in the `model` directory!
  */
-import * as runtime from "@prisma/client/runtime/client";
-import {} from "./class.js";
-/**
- * Prisma Errors
- */
-export const PrismaClientKnownRequestError = runtime.PrismaClientKnownRequestError;
-export const PrismaClientUnknownRequestError = runtime.PrismaClientUnknownRequestError;
-export const PrismaClientRustPanicError = runtime.PrismaClientRustPanicError;
-export const PrismaClientInitializationError = runtime.PrismaClientInitializationError;
-export const PrismaClientValidationError = runtime.PrismaClientValidationError;
-/**
- * Re-export of sql-template-tag
- */
-export const sql = runtime.sqltag;
-export const empty = runtime.empty;
-export const join = runtime.join;
-export const raw = runtime.raw;
-export const Sql = runtime.Sql;
-/**
- * Decimal.js
- */
+import * as runtime from "@prisma/client/runtime/index-browser";
 export const Decimal = runtime.Decimal;
-export const getExtensionContext = runtime.Extensions.getExtensionContext;
-/**
- * Prisma Client JS version: 7.10.1
- * Query Engine version: d1b3f377ca835d73fd50954a5e22128b9ebdd6b8
- */
-export const prismaVersion = {
-    client: "7.10.1",
-    engine: "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8"
-};
 export const NullTypes = {
     DbNull: runtime.NullTypes.DbNull,
     JsonNull: runtime.NullTypes.JsonNull,
@@ -73,9 +44,10 @@ export const ModelName = {
     OtpVerification: 'OtpVerification',
     Session: 'Session',
     Lead: 'Lead',
-    LeadAttachment: 'LeadAttachment'
+    LeadAttachment: 'LeadAttachment',
+    UserProfile: 'UserProfile'
 };
-/**
+/*
  * Enums
  */
 export const TransactionIsolationLevel = runtime.makeStrictEnum({
@@ -170,6 +142,30 @@ export const LeadAttachmentScalarFieldEnum = {
     fileCategory: 'fileCategory',
     createdAt: 'createdAt'
 };
+export const UserProfileScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    fullName: 'fullName',
+    phone: 'phone',
+    city: 'city',
+    serviceCategory: 'serviceCategory',
+    experience: 'experience',
+    accountHolderName: 'accountHolderName',
+    bankName: 'bankName',
+    accountNumber: 'accountNumber',
+    ifscCode: 'ifscCode',
+    branchName: 'branchName',
+    accountType: 'accountType',
+    upiId: 'upiId',
+    preferredPayment: 'preferredPayment',
+    verificationStatus: 'verificationStatus',
+    adminNote: 'adminNote',
+    verifiedAt: 'verifiedAt',
+    verifiedById: 'verifiedById',
+    isProfileComplete: 'isProfileComplete',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+};
 export const SortOrder = {
     asc: 'asc',
     desc: 'desc'
@@ -182,5 +178,4 @@ export const NullsOrder = {
     first: 'first',
     last: 'last'
 };
-export const defineExtension = runtime.Extensions.defineExtension;
-//# sourceMappingURL=prismaNamespace.js.map
+//# sourceMappingURL=prismaNamespaceBrowser.js.map

@@ -21,6 +21,19 @@ export const VendorApprovalStatus = {
     APPROVED: 'APPROVED',
     REJECTED: 'REJECTED'
 };
+export const ProfileVerificationStatus = {
+    PENDING: 'PENDING',
+    VERIFIED: 'VERIFIED',
+    REJECTED: 'REJECTED'
+};
+export const BankAccountType = {
+    SAVINGS: 'SAVINGS',
+    CURRENT: 'CURRENT'
+};
+export const PaymentMethod = {
+    BANK_TRANSFER: 'BANK_TRANSFER',
+    UPI: 'UPI'
+};
 export const OtpPurpose = {
     EMAIL_VERIFICATION: 'EMAIL_VERIFICATION',
     LOGIN: 'LOGIN',

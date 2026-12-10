@@ -56,7 +56,8 @@ export const ModelName = {
   OtpVerification: 'OtpVerification',
   Session: 'Session',
   Lead: 'Lead',
-  LeadAttachment: 'LeadAttachment'
+  LeadAttachment: 'LeadAttachment',
+  UserProfile: 'UserProfile'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -183,6 +184,34 @@ export const LeadAttachmentScalarFieldEnum = {
 } as const
 
 export type LeadAttachmentScalarFieldEnum = (typeof LeadAttachmentScalarFieldEnum)[keyof typeof LeadAttachmentScalarFieldEnum]
+
+
+export const UserProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  fullName: 'fullName',
+  phone: 'phone',
+  city: 'city',
+  serviceCategory: 'serviceCategory',
+  experience: 'experience',
+  accountHolderName: 'accountHolderName',
+  bankName: 'bankName',
+  accountNumber: 'accountNumber',
+  ifscCode: 'ifscCode',
+  branchName: 'branchName',
+  accountType: 'accountType',
+  upiId: 'upiId',
+  preferredPayment: 'preferredPayment',
+  verificationStatus: 'verificationStatus',
+  adminNote: 'adminNote',
+  verifiedAt: 'verifiedAt',
+  verifiedById: 'verifiedById',
+  isProfileComplete: 'isProfileComplete',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserProfileScalarFieldEnum = (typeof UserProfileScalarFieldEnum)[keyof typeof UserProfileScalarFieldEnum]
 
 
 export const SortOrder = {

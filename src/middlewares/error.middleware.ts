@@ -1,13 +1,16 @@
+
 import type {
   ErrorRequestHandler,
   RequestHandler,
 } from "express";
 
+import { ZodError } from "zod";
+
 import { AppError } from "./app-error.js";
 import { logger } from "../config/logger.js";
 import { env } from "../config/env.js";
 
-// 404 Handler
+// 404 HANDLER
 export const notFoundHandler: RequestHandler = (
   req,
   _res,
@@ -21,22 +24,26 @@ export const notFoundHandler: RequestHandler = (
   );
 };
 
-// Global Error Handler
+// GLOBAL ERROR HANDLER
 export const errorHandler: ErrorRequestHandler = (
   error,
   req,
   res,
   _next
 ) => {
-  const isAppError = error instanceof AppError;
+  let statusCode = 500;
+  let message = "Internal server error";
+  let validationErrors: unknown;
 
-  const statusCode = isAppError
-    ? error.statusCode
-    : 500;
+  if (error instanceof AppError) {
+    statusCode = error.statusCode;
+    message = error.message;
+  } else if (error instanceof ZodError) {
+    statusCode = 400;
+    message = "Validation failed";
 
-  const message = isAppError
-    ? error.message
-    : "Internal server error";
+    validationErrors = error.flatten();
+  }
 
   logger.error(
     {
@@ -48,9 +55,10 @@ export const errorHandler: ErrorRequestHandler = (
     "Request failed"
   );
 
-  res.status(statusCode).json({
+  return res.status(statusCode).json({
     success: false,
     message,
+    ...(validationErrors ? { errors: validationErrors } : {}),
     ...(env.NODE_ENV === "development" && error instanceof Error
       ? { stack: error.stack }
       : {}),

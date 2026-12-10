@@ -331,6 +331,57 @@ export type EnumLeadAttachmentTypeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedEnumLeadAttachmentTypeFilter<$PrismaModel>
 }
 
+export type EnumBankAccountTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.BankAccountType | Prisma.EnumBankAccountTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BankAccountType[] | Prisma.ListEnumBankAccountTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BankAccountType[] | Prisma.ListEnumBankAccountTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBankAccountTypeNullableFilter<$PrismaModel> | $Enums.BankAccountType | null
+}
+
+export type EnumPaymentMethodNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentMethod | Prisma.EnumPaymentMethodFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PaymentMethod[] | Prisma.ListEnumPaymentMethodFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PaymentMethod[] | Prisma.ListEnumPaymentMethodFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPaymentMethodNullableFilter<$PrismaModel> | $Enums.PaymentMethod | null
+}
+
+export type EnumProfileVerificationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProfileVerificationStatus | Prisma.EnumProfileVerificationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProfileVerificationStatus[] | Prisma.ListEnumProfileVerificationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProfileVerificationStatus[] | Prisma.ListEnumProfileVerificationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProfileVerificationStatusFilter<$PrismaModel> | $Enums.ProfileVerificationStatus
+}
+
+export type EnumBankAccountTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BankAccountType | Prisma.EnumBankAccountTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BankAccountType[] | Prisma.ListEnumBankAccountTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BankAccountType[] | Prisma.ListEnumBankAccountTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBankAccountTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.BankAccountType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBankAccountTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBankAccountTypeNullableFilter<$PrismaModel>
+}
+
+export type EnumPaymentMethodNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentMethod | Prisma.EnumPaymentMethodFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PaymentMethod[] | Prisma.ListEnumPaymentMethodFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PaymentMethod[] | Prisma.ListEnumPaymentMethodFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPaymentMethodNullableWithAggregatesFilter<$PrismaModel> | $Enums.PaymentMethod | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPaymentMethodNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPaymentMethodNullableFilter<$PrismaModel>
+}
+
+export type EnumProfileVerificationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProfileVerificationStatus | Prisma.EnumProfileVerificationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProfileVerificationStatus[] | Prisma.ListEnumProfileVerificationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProfileVerificationStatus[] | Prisma.ListEnumProfileVerificationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProfileVerificationStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProfileVerificationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProfileVerificationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProfileVerificationStatusFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -655,6 +706,57 @@ export type NestedEnumLeadAttachmentTypeWithAggregatesFilter<$PrismaModel = neve
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumLeadAttachmentTypeFilter<$PrismaModel>
   _max?: Prisma.NestedEnumLeadAttachmentTypeFilter<$PrismaModel>
+}
+
+export type NestedEnumBankAccountTypeNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.BankAccountType | Prisma.EnumBankAccountTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BankAccountType[] | Prisma.ListEnumBankAccountTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BankAccountType[] | Prisma.ListEnumBankAccountTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBankAccountTypeNullableFilter<$PrismaModel> | $Enums.BankAccountType | null
+}
+
+export type NestedEnumPaymentMethodNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentMethod | Prisma.EnumPaymentMethodFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PaymentMethod[] | Prisma.ListEnumPaymentMethodFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PaymentMethod[] | Prisma.ListEnumPaymentMethodFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPaymentMethodNullableFilter<$PrismaModel> | $Enums.PaymentMethod | null
+}
+
+export type NestedEnumProfileVerificationStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProfileVerificationStatus | Prisma.EnumProfileVerificationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProfileVerificationStatus[] | Prisma.ListEnumProfileVerificationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProfileVerificationStatus[] | Prisma.ListEnumProfileVerificationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProfileVerificationStatusFilter<$PrismaModel> | $Enums.ProfileVerificationStatus
+}
+
+export type NestedEnumBankAccountTypeNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.BankAccountType | Prisma.EnumBankAccountTypeFieldRefInput<$PrismaModel> | null
+  in?: $Enums.BankAccountType[] | Prisma.ListEnumBankAccountTypeFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.BankAccountType[] | Prisma.ListEnumBankAccountTypeFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumBankAccountTypeNullableWithAggregatesFilter<$PrismaModel> | $Enums.BankAccountType | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumBankAccountTypeNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumBankAccountTypeNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumPaymentMethodNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.PaymentMethod | Prisma.EnumPaymentMethodFieldRefInput<$PrismaModel> | null
+  in?: $Enums.PaymentMethod[] | Prisma.ListEnumPaymentMethodFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.PaymentMethod[] | Prisma.ListEnumPaymentMethodFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumPaymentMethodNullableWithAggregatesFilter<$PrismaModel> | $Enums.PaymentMethod | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumPaymentMethodNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumPaymentMethodNullableFilter<$PrismaModel>
+}
+
+export type NestedEnumProfileVerificationStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.ProfileVerificationStatus | Prisma.EnumProfileVerificationStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.ProfileVerificationStatus[] | Prisma.ListEnumProfileVerificationStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.ProfileVerificationStatus[] | Prisma.ListEnumProfileVerificationStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumProfileVerificationStatusWithAggregatesFilter<$PrismaModel> | $Enums.ProfileVerificationStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumProfileVerificationStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumProfileVerificationStatusFilter<$PrismaModel>
 }
 
 

@@ -11,6 +11,8 @@ import {
   updateLeadStatus,
 } from "./admin.leads.controller.js";
 
+import { getAllUsers } from "./admin.users.controller.js";
+
 const router = Router();
 
 // ==========================================
@@ -19,6 +21,13 @@ const router = Router();
 
 router.use(authenticate);
 router.use(requireAdmin);
+
+// ==========================================
+// USER MANAGEMENT ROUTES
+// ==========================================
+
+// Get all registered users
+router.get("/users", getAllUsers);
 
 // ==========================================
 // LEAD MANAGEMENT ROUTES

@@ -16,6 +16,7 @@ import authRoutes from "./modules/auth/auth.routes.js";
 import usersRoutes from "./modules/users/users.routes.js";
 import leadpostRoutes from "./leadpost/leadpost.routes.js";
 import adminRoutes from "./admin/admin.routes.js";
+import userProfileRoutes from "./modules/userprofile/userprofile.routes.js";
 // ==========================================
 // ERROR MIDDLEWARE
 // ==========================================
@@ -98,6 +99,10 @@ app.use("/api/v1/leadpost", leadpostRoutes);
 // ADMIN ROUTES
 // ==========================================
 app.use("/api/v1/admin", adminRoutes);
+// ==========================================
+// USER PROFILE ROUTES
+// ==========================================
+app.use("/api/v1/userprofile", userProfileRoutes);
 // ==========================================
 // 404 NOT FOUND HANDLER
 // MUST BE AFTER ALL ROUTES

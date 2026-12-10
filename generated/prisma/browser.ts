@@ -47,3 +47,8 @@ export type Lead = Prisma.LeadModel
  * 
  */
 export type LeadAttachment = Prisma.LeadAttachmentModel
+/**
+ * Model UserProfile
+ * 
+ */
+export type UserProfile = Prisma.UserProfileModel

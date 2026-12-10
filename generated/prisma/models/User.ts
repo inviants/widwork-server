@@ -233,6 +233,7 @@ export type UserWhereInput = {
   vendorProfile?: Prisma.XOR<Prisma.VendorProfileNullableScalarRelationFilter, Prisma.VendorProfileWhereInput> | null
   sessions?: Prisma.SessionListRelationFilter
   postedLeads?: Prisma.LeadListRelationFilter
+  userProfile?: Prisma.XOR<Prisma.UserProfileNullableScalarRelationFilter, Prisma.UserProfileWhereInput> | null
   reviewedVendors?: Prisma.VendorProfileListRelationFilter
 }
 
@@ -251,6 +252,7 @@ export type UserOrderByWithRelationInput = {
   vendorProfile?: Prisma.VendorProfileOrderByWithRelationInput
   sessions?: Prisma.SessionOrderByRelationAggregateInput
   postedLeads?: Prisma.LeadOrderByRelationAggregateInput
+  userProfile?: Prisma.UserProfileOrderByWithRelationInput
   reviewedVendors?: Prisma.VendorProfileOrderByRelationAggregateInput
 }
 
@@ -272,6 +274,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   vendorProfile?: Prisma.XOR<Prisma.VendorProfileNullableScalarRelationFilter, Prisma.VendorProfileWhereInput> | null
   sessions?: Prisma.SessionListRelationFilter
   postedLeads?: Prisma.LeadListRelationFilter
+  userProfile?: Prisma.XOR<Prisma.UserProfileNullableScalarRelationFilter, Prisma.UserProfileWhereInput> | null
   reviewedVendors?: Prisma.VendorProfileListRelationFilter
 }, "id" | "email" | "phone">
 
@@ -324,6 +327,7 @@ export type UserCreateInput = {
   vendorProfile?: Prisma.VendorProfileCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   postedLeads?: Prisma.LeadCreateNestedManyWithoutUserInput
+  userProfile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
   reviewedVendors?: Prisma.VendorProfileCreateNestedManyWithoutReviewedByInput
 }
 
@@ -342,6 +346,7 @@ export type UserUncheckedCreateInput = {
   vendorProfile?: Prisma.VendorProfileUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   postedLeads?: Prisma.LeadUncheckedCreateNestedManyWithoutUserInput
+  userProfile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
   reviewedVendors?: Prisma.VendorProfileUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
@@ -360,6 +365,7 @@ export type UserUpdateInput = {
   vendorProfile?: Prisma.VendorProfileUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   postedLeads?: Prisma.LeadUpdateManyWithoutUserNestedInput
+  userProfile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
   reviewedVendors?: Prisma.VendorProfileUpdateManyWithoutReviewedByNestedInput
 }
 
@@ -378,6 +384,7 @@ export type UserUncheckedUpdateInput = {
   vendorProfile?: Prisma.VendorProfileUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   postedLeads?: Prisma.LeadUncheckedUpdateManyWithoutUserNestedInput
+  userProfile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
   reviewedVendors?: Prisma.VendorProfileUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
@@ -557,6 +564,20 @@ export type UserUpdateOneRequiredWithoutPostedLeadsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPostedLeadsInput, Prisma.UserUpdateWithoutPostedLeadsInput>, Prisma.UserUncheckedUpdateWithoutPostedLeadsInput>
 }
 
+export type UserCreateNestedOneWithoutUserProfileInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserProfileInput, Prisma.UserUncheckedCreateWithoutUserProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutUserProfileNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserProfileInput, Prisma.UserUncheckedCreateWithoutUserProfileInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserProfileInput
+  upsert?: Prisma.UserUpsertWithoutUserProfileInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserProfileInput, Prisma.UserUpdateWithoutUserProfileInput>, Prisma.UserUncheckedUpdateWithoutUserProfileInput>
+}
+
 export type UserCreateWithoutVendorProfileInput = {
   id?: string
   firstName: string
@@ -571,6 +592,7 @@ export type UserCreateWithoutVendorProfileInput = {
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   postedLeads?: Prisma.LeadCreateNestedManyWithoutUserInput
+  userProfile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
   reviewedVendors?: Prisma.VendorProfileCreateNestedManyWithoutReviewedByInput
 }
 
@@ -588,6 +610,7 @@ export type UserUncheckedCreateWithoutVendorProfileInput = {
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   postedLeads?: Prisma.LeadUncheckedCreateNestedManyWithoutUserInput
+  userProfile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
   reviewedVendors?: Prisma.VendorProfileUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
@@ -611,6 +634,7 @@ export type UserCreateWithoutReviewedVendorsInput = {
   vendorProfile?: Prisma.VendorProfileCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
   postedLeads?: Prisma.LeadCreateNestedManyWithoutUserInput
+  userProfile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedVendorsInput = {
@@ -628,6 +652,7 @@ export type UserUncheckedCreateWithoutReviewedVendorsInput = {
   vendorProfile?: Prisma.VendorProfileUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
   postedLeads?: Prisma.LeadUncheckedCreateNestedManyWithoutUserInput
+  userProfile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedVendorsInput = {
@@ -660,6 +685,7 @@ export type UserUpdateWithoutVendorProfileInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   postedLeads?: Prisma.LeadUpdateManyWithoutUserNestedInput
+  userProfile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
   reviewedVendors?: Prisma.VendorProfileUpdateManyWithoutReviewedByNestedInput
 }
 
@@ -677,6 +703,7 @@ export type UserUncheckedUpdateWithoutVendorProfileInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   postedLeads?: Prisma.LeadUncheckedUpdateManyWithoutUserNestedInput
+  userProfile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
   reviewedVendors?: Prisma.VendorProfileUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
@@ -706,6 +733,7 @@ export type UserUpdateWithoutReviewedVendorsInput = {
   vendorProfile?: Prisma.VendorProfileUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
   postedLeads?: Prisma.LeadUpdateManyWithoutUserNestedInput
+  userProfile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedVendorsInput = {
@@ -723,6 +751,7 @@ export type UserUncheckedUpdateWithoutReviewedVendorsInput = {
   vendorProfile?: Prisma.VendorProfileUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
   postedLeads?: Prisma.LeadUncheckedUpdateManyWithoutUserNestedInput
+  userProfile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -739,6 +768,7 @@ export type UserCreateWithoutSessionsInput = {
   updatedAt?: Date | string
   vendorProfile?: Prisma.VendorProfileCreateNestedOneWithoutUserInput
   postedLeads?: Prisma.LeadCreateNestedManyWithoutUserInput
+  userProfile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
   reviewedVendors?: Prisma.VendorProfileCreateNestedManyWithoutReviewedByInput
 }
 
@@ -756,6 +786,7 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   updatedAt?: Date | string
   vendorProfile?: Prisma.VendorProfileUncheckedCreateNestedOneWithoutUserInput
   postedLeads?: Prisma.LeadUncheckedCreateNestedManyWithoutUserInput
+  userProfile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
   reviewedVendors?: Prisma.VendorProfileUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
@@ -789,6 +820,7 @@ export type UserUpdateWithoutSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendorProfile?: Prisma.VendorProfileUpdateOneWithoutUserNestedInput
   postedLeads?: Prisma.LeadUpdateManyWithoutUserNestedInput
+  userProfile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
   reviewedVendors?: Prisma.VendorProfileUpdateManyWithoutReviewedByNestedInput
 }
 
@@ -806,6 +838,7 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendorProfile?: Prisma.VendorProfileUncheckedUpdateOneWithoutUserNestedInput
   postedLeads?: Prisma.LeadUncheckedUpdateManyWithoutUserNestedInput
+  userProfile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
   reviewedVendors?: Prisma.VendorProfileUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
@@ -823,6 +856,7 @@ export type UserCreateWithoutPostedLeadsInput = {
   updatedAt?: Date | string
   vendorProfile?: Prisma.VendorProfileCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  userProfile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
   reviewedVendors?: Prisma.VendorProfileCreateNestedManyWithoutReviewedByInput
 }
 
@@ -840,6 +874,7 @@ export type UserUncheckedCreateWithoutPostedLeadsInput = {
   updatedAt?: Date | string
   vendorProfile?: Prisma.VendorProfileUncheckedCreateNestedOneWithoutUserInput
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  userProfile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
   reviewedVendors?: Prisma.VendorProfileUncheckedCreateNestedManyWithoutReviewedByInput
 }
 
@@ -873,6 +908,7 @@ export type UserUpdateWithoutPostedLeadsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendorProfile?: Prisma.VendorProfileUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  userProfile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
   reviewedVendors?: Prisma.VendorProfileUpdateManyWithoutReviewedByNestedInput
 }
 
@@ -890,6 +926,95 @@ export type UserUncheckedUpdateWithoutPostedLeadsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   vendorProfile?: Prisma.VendorProfileUncheckedUpdateOneWithoutUserNestedInput
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  userProfile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  reviewedVendors?: Prisma.VendorProfileUncheckedUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserCreateWithoutUserProfileInput = {
+  id?: string
+  firstName: string
+  lastName?: string | null
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.AccountStatus
+  isEmailVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  vendorProfile?: Prisma.VendorProfileCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  postedLeads?: Prisma.LeadCreateNestedManyWithoutUserInput
+  reviewedVendors?: Prisma.VendorProfileCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutUserProfileInput = {
+  id?: string
+  firstName: string
+  lastName?: string | null
+  email: string
+  phone?: string | null
+  passwordHash: string
+  role?: $Enums.UserRole
+  status?: $Enums.AccountStatus
+  isEmailVerified?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  vendorProfile?: Prisma.VendorProfileUncheckedCreateNestedOneWithoutUserInput
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  postedLeads?: Prisma.LeadUncheckedCreateNestedManyWithoutUserInput
+  reviewedVendors?: Prisma.VendorProfileUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutUserProfileInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserProfileInput, Prisma.UserUncheckedCreateWithoutUserProfileInput>
+}
+
+export type UserUpsertWithoutUserProfileInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUserProfileInput, Prisma.UserUncheckedUpdateWithoutUserProfileInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserProfileInput, Prisma.UserUncheckedCreateWithoutUserProfileInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUserProfileInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUserProfileInput, Prisma.UserUncheckedUpdateWithoutUserProfileInput>
+}
+
+export type UserUpdateWithoutUserProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vendorProfile?: Prisma.VendorProfileUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  postedLeads?: Prisma.LeadUpdateManyWithoutUserNestedInput
+  reviewedVendors?: Prisma.VendorProfileUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUserProfileInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+  status?: Prisma.EnumAccountStatusFieldUpdateOperationsInput | $Enums.AccountStatus
+  isEmailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  vendorProfile?: Prisma.VendorProfileUncheckedUpdateOneWithoutUserNestedInput
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  postedLeads?: Prisma.LeadUncheckedUpdateManyWithoutUserNestedInput
   reviewedVendors?: Prisma.VendorProfileUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
@@ -957,6 +1082,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   vendorProfile?: boolean | Prisma.User$vendorProfileArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   postedLeads?: boolean | Prisma.User$postedLeadsArgs<ExtArgs>
+  userProfile?: boolean | Prisma.User$userProfileArgs<ExtArgs>
   reviewedVendors?: boolean | Prisma.User$reviewedVendorsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -1008,6 +1134,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   vendorProfile?: boolean | Prisma.User$vendorProfileArgs<ExtArgs>
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
   postedLeads?: boolean | Prisma.User$postedLeadsArgs<ExtArgs>
+  userProfile?: boolean | Prisma.User$userProfileArgs<ExtArgs>
   reviewedVendors?: boolean | Prisma.User$reviewedVendorsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1020,6 +1147,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     vendorProfile: Prisma.$VendorProfilePayload<ExtArgs> | null
     sessions: Prisma.$SessionPayload<ExtArgs>[]
     postedLeads: Prisma.$LeadPayload<ExtArgs>[]
+    userProfile: Prisma.$UserProfilePayload<ExtArgs> | null
     reviewedVendors: Prisma.$VendorProfilePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1431,6 +1559,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   vendorProfile<T extends Prisma.User$vendorProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$vendorProfileArgs<ExtArgs>>): Prisma.Prisma__VendorProfileClient<runtime.Types.Result.GetResult<Prisma.$VendorProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   postedLeads<T extends Prisma.User$postedLeadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$postedLeadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LeadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  userProfile<T extends Prisma.User$userProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userProfileArgs<ExtArgs>>): Prisma.Prisma__UserProfileClient<runtime.Types.Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reviewedVendors<T extends Prisma.User$reviewedVendorsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedVendorsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VendorProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1929,6 +2058,25 @@ export type User$postedLeadsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.LeadScalarFieldEnum | Prisma.LeadScalarFieldEnum[]
+}
+
+/**
+ * User.userProfile
+ */
+export type User$userProfileArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserProfile
+   */
+  select?: Prisma.UserProfileSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserProfile
+   */
+  omit?: Prisma.UserProfileOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserProfileInclude<ExtArgs> | null
+  where?: Prisma.UserProfileWhereInput
 }
 
 /**

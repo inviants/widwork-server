@@ -35,6 +35,31 @@ export const VendorApprovalStatus = {
 export type VendorApprovalStatus = (typeof VendorApprovalStatus)[keyof typeof VendorApprovalStatus]
 
 
+export const ProfileVerificationStatus = {
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED'
+} as const
+
+export type ProfileVerificationStatus = (typeof ProfileVerificationStatus)[keyof typeof ProfileVerificationStatus]
+
+
+export const BankAccountType = {
+  SAVINGS: 'SAVINGS',
+  CURRENT: 'CURRENT'
+} as const
+
+export type BankAccountType = (typeof BankAccountType)[keyof typeof BankAccountType]
+
+
+export const PaymentMethod = {
+  BANK_TRANSFER: 'BANK_TRANSFER',
+  UPI: 'UPI'
+} as const
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
 export const OtpPurpose = {
   EMAIL_VERIFICATION: 'EMAIL_VERIFICATION',
   LOGIN: 'LOGIN',

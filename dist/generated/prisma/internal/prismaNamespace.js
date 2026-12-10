@@ -73,7 +73,8 @@ export const ModelName = {
     OtpVerification: 'OtpVerification',
     Session: 'Session',
     Lead: 'Lead',
-    LeadAttachment: 'LeadAttachment'
+    LeadAttachment: 'LeadAttachment',
+    UserProfile: 'UserProfile'
 };
 /**
  * Enums
@@ -169,6 +170,30 @@ export const LeadAttachmentScalarFieldEnum = {
     fileSize: 'fileSize',
     fileCategory: 'fileCategory',
     createdAt: 'createdAt'
+};
+export const UserProfileScalarFieldEnum = {
+    id: 'id',
+    userId: 'userId',
+    fullName: 'fullName',
+    phone: 'phone',
+    city: 'city',
+    serviceCategory: 'serviceCategory',
+    experience: 'experience',
+    accountHolderName: 'accountHolderName',
+    bankName: 'bankName',
+    accountNumber: 'accountNumber',
+    ifscCode: 'ifscCode',
+    branchName: 'branchName',
+    accountType: 'accountType',
+    upiId: 'upiId',
+    preferredPayment: 'preferredPayment',
+    verificationStatus: 'verificationStatus',
+    adminNote: 'adminNote',
+    verifiedAt: 'verifiedAt',
+    verifiedById: 'verifiedById',
+    isProfileComplete: 'isProfileComplete',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
 };
 export const SortOrder = {
     asc: 'asc',
