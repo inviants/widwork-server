@@ -43,9 +43,8 @@ app.use(
 
 // CORS
 const allowedOrigins = [
-  "https://widwork.com",
+  env.FRONTEND_URL,
   "https://www.widwork.com",
-  "http://localhost:5173",
 ];
 
 app.use(

@@ -25,8 +25,12 @@ app.use(pinoHttp({
     autoLogging: true,
 }));
 // CORS
+const allowedOrigins = [
+    env.FRONTEND_URL,
+    "https://www.widwork.com",
+];
 app.use(cors({
-    origin: env.FRONTEND_URL,
+    origin: allowedOrigins,
     credentials: true,
     methods: [
         "GET",
