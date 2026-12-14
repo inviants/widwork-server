@@ -41,7 +41,7 @@ export async function sendEmail({
     await transporter.sendMail({
       from: {
         name: "Widwork",
-        address: env.SMTP_USER,
+        address: env.SMTP_FROM || env.SMTP_USER,
       },
       to,
       subject,

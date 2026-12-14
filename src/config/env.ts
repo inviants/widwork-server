@@ -14,12 +14,14 @@ const envSchema = z.object({
 
   FRONTEND_URL: z.string().url().default("http://localhost:5173"),
 
- SMTP_HOST: z.string().default(""),
-SMTP_PORT: z.coerce.number().default(587),
-SMTP_USER: z.string().default(""),
-SMTP_PASSWORD: z.string().default(""),
+  SMTP_HOST: z.string().default("smtp.hostinger.com"),
+  SMTP_PORT: z.coerce.number().default(465),
+  SMTP_USER: z.string().email().default(""),
+  SMTP_PASSWORD: z.string().default(""),
+  SMTP_FROM: z.string().email().optional(),
 
   OTP_SECRET: z.string().min(64, "OTP_SECRET must be at least 32 bytes"),
+
   SESSION_SECRET: z.string().default(""),
 });
 
